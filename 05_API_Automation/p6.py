@@ -1,5 +1,7 @@
 import requests 
-url = "http://localhost:3000/api/products"
+# url = "http://localhost:3000/api/products"
+# url = "https://jsonplaceholder.typicode.com/users"
+url = "http://localhost:8000/api/products"
 try:
     response = requests.get(url)
     print(response.text)
