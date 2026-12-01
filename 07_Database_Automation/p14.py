@@ -1,6 +1,10 @@
 #Student Management System 
 import sqlite3 
 
+
+def add_student():
+    pass
+
 def menu():
     while True:
         print("=== STUDENT MANAGEMENT SYSTEM ===")
@@ -10,7 +14,7 @@ def menu():
         print("==================================")
         choice = input("Enter your choice:")
         if choice == "1":
-            pass
+            add_student()
         elif choice == "2":
             pass 
         elif choice == "6":
