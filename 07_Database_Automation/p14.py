@@ -1,9 +1,44 @@
 #Student Management System 
-import sqlite3 
+import sqlite3 as s
 
+def connect_database():
+    conn = s.connect("studentdb.db")
+    cursor = conn.cursor()
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS students (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            name TEXT,
+            email TEXT,
+            course TEXT,
+            age INTEGER
+        )
+    """)
+    conn.commit()
+    return conn, cursor
 
 def add_student():
-    pass
+    name = input("Enter the Student Name: ")
+    email = input("Enter the Student Email: ")
+    course = input("Enter the Student Course: ")
+    age = input("Enter the Student Age: ")
+    conn, cursor = connect_database()
+    cursor.execute("INSERT INTO students (name, email, course, age) VALUES (?, ?, ?, ?)", (name, email, course, age))
+    conn.commit()
+    conn.close()
+
+def view_students():
+    conn, cursor = connect_database()
+    cursor.execute("SELECT * FROM students")
+    students = cursor.fetchall()
+    if not students:
+        print("No students found.")
+        conn.close()
+        return
+    print("All Students details: ")
+    for student in students:
+        print("-------------------------------")
+        print(f"ID: {student[0]}, Name: {student[1]}, Email: {student[2]}, Course: {student[3]}, Age: {student[4]}")
+    conn.close()
 
 def menu():
     while True:
@@ -16,7 +51,7 @@ def menu():
         if choice == "1":
             add_student()
         elif choice == "2":
-            pass 
+            view_students() 
         elif choice == "6":
             break
         else:
