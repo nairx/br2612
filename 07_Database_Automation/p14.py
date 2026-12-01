@@ -26,6 +26,17 @@ def add_student():
     conn.commit()
     conn.close()
 
+def delete_student():
+    student_id = input("Enter the Student ID to delete: ")
+    conn, cursor = connect_database()
+    cursor.execute("DELETE FROM students WHERE id = ?", (student_id,))
+    if cursor.rowcount == 0:
+        print("No student details found with the given ID.")
+    else:
+        print("Student record deleted successfully.")
+    conn.commit()
+    conn.close()
+
 def view_students():
     conn, cursor = connect_database()
     cursor.execute("SELECT * FROM students")
@@ -45,6 +56,7 @@ def menu():
         print("=== STUDENT MANAGEMENT SYSTEM ===")
         print("1. Add Student") #name,email,course,age
         print("2. View All Students")
+        print("3. Delete Student")
         print("6. Exit")
         print("==================================")
         choice = input("Enter your choice:")
@@ -52,6 +64,8 @@ def menu():
             add_student()
         elif choice == "2":
             view_students() 
+        elif choice == "3":
+            delete_student()
         elif choice == "6":
             break
         else:
