@@ -19,5 +19,5 @@ def find_large_directories(path):
 for path,size in directory_sizes:
     size_gb = size/(1024**3)
     if float(size_gb) > 10:
-        print(f"{path}-{round(size_gb / (1024**3))}")
+        print(f"{path}-{size_gb:10.2f}")
 find_large_directories("c:\\")
