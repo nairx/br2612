@@ -6,7 +6,6 @@ def get_directory_size(path):
             file_path = os.path.join(root,file)
             total_size += os.path.getsize(file_path)
     return total_size
-
 directory_sizes = []
 def find_large_directories(path):
     for root,dirs,files in os.walk(path):
@@ -16,9 +15,13 @@ def find_large_directories(path):
             directory_sizes.append((dir_path,size))
         dirs.clear()
     # print(directory_sizes)
+
 for path,size in directory_sizes:
-    size_gb = size/(1024**3)
-    if float(size_gb) > 1:
+    size_gb = round(size/(1024**3))
+    print(size_gb)
+    if size_gb > 1:
         print(f"{path}-{size_gb:10.2f}\n")
 
-find_large_directories("c:\\")
+find_large_directories("C:\\")
+
+print(directory_sizes)
