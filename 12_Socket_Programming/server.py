@@ -1,11 +1,11 @@
 import socket 
 server = socket.socket() 
 server.bind(("127.0.0.1",5000))
-server.listen()
 while True:
-    flag = input("Connect with next client?(y/n)")
+    flag = input("Connect with next client?(y/n): ")
     if flag != "y":
         break
+    server.listen()
     print("Waiting for client...")
     client,address = server.accept()
     print("Client connected",address)
@@ -17,4 +17,4 @@ while True:
         response = input("Server: ")
         client.sendall(response.encode())
     client.close()
-    server.close()
+server.close()
