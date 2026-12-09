@@ -14,6 +14,7 @@ recent_menu.add_command(label="file1.txt")
 recent_menu.add_command(label="file2.txt")
 recent_menu.add_command(label="file3.txt")
 file_menu.add_cascade(label="Recent",menu=recent_menu)
+file_menu.add_separator()
 file_menu.add_command(label="Exit",command=exit)
 menu_bar.add_cascade(label="File",menu=file_menu)
 
