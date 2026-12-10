@@ -1,0 +1,11 @@
+Started by user admin
+Started by user admin
+Running as SYSTEM
+Building in workspace C:\ProgramData\Jenkins\.jenkins\workspace\newtemp-br
+[newtemp-br] $ cmd /c call C:\WINDOWS\TEMP\jenkins13435122695445947036.bat
+
+C:\ProgramData\Jenkins\.jenkins\workspace\newtemp-br>echo Hello Broadridge 
+Hello Broadridge
+
+C:\ProgramData\Jenkins\.jenkins\workspace\newtemp-br>exit 0 
+Finished: SUCCESS
