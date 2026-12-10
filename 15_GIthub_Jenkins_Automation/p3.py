@@ -10,14 +10,14 @@ headers = {
 url = "https://api.github.com/user/repos"
 
 data = {
-    "name":"python-br2612-automation",
+    "name":"python-br2612-automation1",
     "description":"Some description",
     "private":False,
     "auto_init":True
 }
 response = requests.post(url,headers=headers,json=data)
 
-if response.status == 201:
+if response.status_code == 201:
     print("Repository Created Successfully")
     print(response.json()["html_url"])
 else:
