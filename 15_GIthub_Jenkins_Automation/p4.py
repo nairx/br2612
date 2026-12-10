@@ -10,6 +10,7 @@ if response.status_code == 200:
     data = response.json()
     print("Jenkins Jobs")
     for job in data["jobs"]:
-        print(job["name"])
+        print(job["name"],job["color"])
+
 else:
     print("Connetion Failed")
